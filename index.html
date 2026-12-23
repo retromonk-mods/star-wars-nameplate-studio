@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars Nameplate Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='12' fill='%23121418' stroke='%23d9b148' stroke-width='3'/><circle cx='32' cy='32' r='22' fill='none' stroke='%23d9b148' stroke-opacity='.35' stroke-width='1.5'/><line x1='16' y1='48' x2='47' y2='17' stroke='%234cc9ff' stroke-width='5' stroke-linecap='round'/><line x1='16' y1='48' x2='47' y2='17' stroke='%23e8f8ff' stroke-width='2' stroke-linecap='round'/><line x1='48' y1='48' x2='17' y2='17' stroke='%23ff4d5e' stroke-width='5' stroke-linecap='round'/><line x1='48' y1='48' x2='17' y2='17' stroke='%23ffe8eb' stroke-width='2' stroke-linecap='round'/><line x1='13' y1='51' x2='23' y2='41' stroke='%23c8ced8' stroke-width='5' stroke-linecap='round'/><line x1='51' y1='51' x2='41' y2='41' stroke='%23c8ced8' stroke-width='5' stroke-linecap='round'/></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40">
+            <rect x="2" y="2" width="60" height="60" rx="12" fill="#121418" stroke="#d9b148" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="21" fill="none" stroke="#d9b148" stroke-opacity="0.35" stroke-width="1.4"/>
+            <line x1="18" y1="46" x2="46" y2="18" stroke="#4cc9ff" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="18" y1="46" x2="46" y2="18" stroke="#eaf8ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="46" y1="46" x2="18" y2="18" stroke="#ff4d5e" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="46" y1="46" x2="18" y2="18" stroke="#ffe9ec" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13" y1="51" x2="23" y2="41" stroke="#b9c0cc" stroke-width="5" stroke-linecap="round"/>
+            <line x1="51" y1="51" x2="41" y2="41" stroke="#b9c0cc" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="19" cy="45" r="1.5" fill="#d9b148"/>
+            <circle cx="45" cy="45" r="1.5" fill="#d9b148"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Star Wars Nameplate Studio</h1>
+          <p>for IKEA Skådis pegboards</p>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="single">Single Plate</button>
+        <button class="tab" data-tab="batch">Batch ZIP</button>
+      </div>
+
+      <!-- SINGLE MODE -->
+      <div id="panel-single" class="panel-body">
+
+        <!-- HERO SECTION: Core Controls Front & Center -->
+        <section class="hero-card">
+          <div class="field">
+            <div class="field-top">
+              <label for="inp-text">Character / Saber Name</label>
+              <label class="inline-check subtle-check">
+                <input id="chk-upper" type="checkbox" checked />
+                <span>Uppercase</span>
+              </label>
+            </div>
+            <input id="inp-text" class="hero-input" type="text" value="OBI-WAN KENOBI" maxlength="40" placeholder="Enter name..." />
+          </div>
+
+          <div class="field">
+            <label for="sel-preset">Quick Presets</label>
+            <select id="sel-preset">
+              <option value="">— Select saber preset —</option>
+            </select>
+          </div>
+
+          <div class="crest-pair">
+            <!-- LEFT CREST CARD -->
+            <div class="crest-box">
+              <div class="crest-box-head">
+                <span class="crest-box-label">Left Crest</span>
+                <button class="link-btn" type="button" data-pick="left">Browse…</button>
+              </div>
+              <div class="crest-box-preview">
+                <canvas id="preview-crest-left" width="84" height="84"></canvas>
+              </div>
+              <select id="sel-left"></select>
+              <div class="crest-color-row">
+                <input id="inp-color-left" type="color" value="#d9b148" title="Left crest color" />
+                <span class="crest-color-lbl">Color</span>
+                <button id="btn-match-left" class="mini-btn" type="button" title="Match text & border color">Match</button>
+              </div>
+            </div>
+
+            <!-- RIGHT CREST CARD -->
+            <div class="crest-box">
+              <div class="crest-box-head">
+                <span class="crest-box-label">Right Crest</span>
+                <button class="link-btn" type="button" data-pick="right">Browse…</button>
+              </div>
+              <div class="crest-box-preview">
+                <canvas id="preview-crest-right" width="84" height="84"></canvas>
+              </div>
+              <select id="sel-right"></select>
+              <div class="crest-color-row">
+                <input id="inp-color-right" type="color" value="#d9b148" title="Right crest color" />
+                <span class="crest-color-lbl">Color</span>
+                <button id="btn-match-right" class="mini-btn" type="button" title="Match text & border color">Match</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPORT + LIVE STATUS -->
+        <section class="export-block">
+          <div id="metrics" class="metrics-box">Loading geometry kernel…</div>
+          <button id="btn-export-3mf" class="btn-primary" type="button" disabled>Download .3MF (Face-Down)</button>
+        </section>
+
+        <!-- ORGANIZED SECONDARY SECTIONS -->
+        <div class="section-group">
+          <details class="accordion">
+            <summary>Style, Colors &amp; Font</summary>
+            <div class="acc-body">
+              <div class="color-grid">
+                <div class="color-item">
+                  <input id="inp-color-base" type="color" value="#17171a" />
+                  <div>
+                    <div class="color-name">Base / Back</div>
+                    <div class="color-sub">Slot 1 · <code>_Back</code></div>
+                  </div>
+                </div>
+                <div class="color-item">
+                  <input id="inp-color-inlay" type="color" value="#d9b148" />
+                  <div>
+                    <div class="color-name">Text &amp; Border</div>
+                    <div class="color-sub">Slot 2 · <code>_First_Layer</code></div>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-reset-colors" class="btn-secondary small" type="button">Reset Colors to Black &amp; Gold</button>
+
+              <div class="divider"></div>
+
+              <div class="field">
+                <label for="sel-font">Font</label>
+                <select id="sel-font">
+                  <option value="./assets/GOTHICB.TTF">Century Gothic Bold (Default)</option>
+                  <option value="./assets/GOTHIC.TTF">Century Gothic Regular</option>
+                  <option value="./assets/FRADMCN.TTF">Franklin Gothic Demi Cond</option>
+                </select>
+                <label class="upload-btn">
+                  Load custom .ttf / .otf font…
+                  <input id="inp-font-file" type="file" accept=".ttf,.otf" hidden />
+                </label>
+                <div id="font-status" class="hint"></div>
+              </div>
+
+              <div class="row-2 checks-row">
+                <label class="inline-check">
+                  <input id="chk-rule" type="checkbox" checked />
+                  <span>Accent rule &amp; diamond</span>
+                </label>
+                <label class="inline-check">
+                  <input id="chk-dovetail" type="checkbox" checked />
+                  <span>Rear dovetail rail</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="sel-fitmode">If Name Is Long</label>
+                <select id="sel-fitmode">
+                  <option value="shrink">Shrink font (fixed width)</option>
+                  <option value="expand">Expand plate width</option>
+                  <option value="off">No auto-fit</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>Dimensions &amp; Tolerances <span class="sum-tag">Verified Fit</span></summary>
+            <div class="acc-body">
+              <div class="acc-grid">
+                <div class="field">
+                  <label for="num-width">Width (mm)</label>
+                  <input id="num-width" type="number" step="1" min="70" max="220" value="118" />
+                </div>
+                <div class="field">
+                  <label for="num-height">Height (mm)</label>
+                  <input id="num-height" type="number" step="0.5" min="14" max="36" value="18" />
+                </div>
+                <div class="field">
+                  <label for="num-base">Base Thick (mm)</label>
+                  <input id="num-base" type="number" step="0.2" min="2.0" max="8.0" value="3.2" />
+                </div>
+                <div class="field">
+                  <label for="num-inlay">Inlay Depth (mm)</label>
+                  <input id="num-inlay" type="number" step="0.2" min="0.2" max="1.6" value="0.6" />
+                </div>
+                <div class="field">
+                  <label for="num-fontsize">Cap Height (mm)</label>
+                  <input id="num-fontsize" type="number" step="0.1" min="3.0" max="14.0" value="6.2" />
+                </div>
+                <div class="field">
+                  <label for="num-tracking">Tracking (mm)</label>
+                  <input id="num-tracking" type="number" step="0.1" min="-0.8" max="2.5" value="0.0" />
+                </div>
+                <div class="field">
+                  <label for="num-offsety">Text Y Offset</label>
+                  <input id="num-offsety" type="number" step="0.1" min="-3.0" max="4.0" value="1.2" />
+                </div>
+                <div class="field">
+                  <label for="num-crestscale">Crest Scale</label>
+                  <input id="num-crestscale" type="number" step="0.05" min="0.6" max="1.4" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="num-chamfer">Corner Chamfer</label>
+                  <input id="num-chamfer" type="number" step="0.1" min="0" max="4.0" value="1.2" />
+                </div>
+                <div class="field">
+                  <label for="num-borderw">Border Width</label>
+                  <input id="num-borderw" type="number" step="0.05" min="0.6" max="2.5" value="1.15" />
+                </div>
+                <div class="field">
+                  <label for="num-dtneck">Dovetail Neck</label>
+                  <input id="num-dtneck" type="number" step="0.1" min="4.0" max="10.0" value="6.4" />
+                </div>
+                <div class="field">
+                  <label for="num-dtdepth">Dovetail Depth</label>
+                  <input id="num-dtdepth" type="number" step="0.1" min="1.4" max="3.5" value="2.2" />
+                </div>
+              </div>
+              <button id="btn-reset" class="btn-secondary small" type="button">Reset to Verified Defaults</button>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>Skådis Arms &amp; Print Guide</summary>
+            <div class="acc-body">
+              <div class="arms-section">
+                <div class="arms-title">IKEA Skådis Arms (3.5″ Dovetail)</div>
+                <div class="row-2">
+                  <a class="btn-secondary arm-dl" href="./assets/Skadis_Arm_0deg_3.5in.stl" download="Skadis_Arm_0deg_3.5in.stl">Arm 0° (.stl)</a>
+                  <a class="btn-secondary arm-dl" href="./assets/Skadis_Arm_15deg_3.5in.stl" download="Skadis_Arm_15deg_3.5in.stl">Arm 15° (.stl)</a>
+                </div>
+                <div class="hint">Sized for <strong>IKEA SKÅDIS hook 905.699.31</strong> so the plate sits right under the hilt at 3.5″.</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="guide-body">
+                <p><strong>Nameplate (.3MF — face-down):</strong></p>
+                <ul>
+                  <li>Default 2-color: <code>NAME_Back</code> → <strong>Slot 1</strong>, <code>NAME_First_Layer</code> → <strong>Slot 2</strong>.</li>
+                  <li>Custom crest colors auto-split into extra parts (<code>_Crests</code> or <code>_Left_Crest</code> / <code>_Right_Crest</code>) mapped to <strong>Slots 3–4</strong>.</li>
+                  <li><strong>Wall generator:</strong> <code>Arachne</code> · <strong>Layer height:</strong> <code>0.20 mm</code> (3-layer 0.6 mm inlay).</li>
+                  <li><strong>Plate Settings</strong> (gear icon next to plate) → <strong>First layer filament sequence</strong> → <strong>Customize</strong> → drag light/crest colors above Black.</li>
+                  <li>Slow the first layer (<code>40–50 mm/s</code>) and set Preview <strong>Color scheme</strong> to <code>Filament</code>.</li>
+                </ul>
+                <p><strong>Skådis Arms (.STL):</strong></p>
+                <ul>
+                  <li>Print <strong>2× per saber</strong>, flat on side (<code>Z = 0..4.6 mm</code>), <strong>no supports</strong>, <code>3–4</code> walls, <code>20–25%</code> infill.</li>
+                  <li>Use <strong>0°</strong> for upper/eye-level rows and <strong>15°</strong> for lower rows.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- BATCH MODE -->
+      <div id="panel-batch" class="panel-body hidden">
+        <div class="field">
+          <label for="txt-batch">One saber per line: <code>NAME, left, right</code></label>
+          <textarea id="txt-batch" rows="15" spellcheck="false" placeholder="OBI-WAN KENOBI, jedi, republic&#10;DARTH VADER, sith, empire"></textarea>
+          <div class="hint">
+            Format: <code>NAME, leftKey, rightKey</code> (120 crests available — hover in <strong>Browse…</strong> to see exact keys).
+            Exports <strong>.3MF files only</strong> using your current colors, font, and dimension settings.
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-load-wall" class="btn-secondary" type="button">Load Star Wars Presets</button>
+          <button id="btn-batch-zip" class="btn-primary" type="button" disabled>Generate Batch .ZIP (.3MF)</button>
+        </div>
+        <div id="batch-status" class="metrics-box">Ready. Uses current dimensions, colors, font, and dovetail settings.</div>
+      </div>
+    </aside>
+
+    <main class="viewport">
+      <div id="canvas-wrap"></div>
+      <div class="cam-bar">
+        <button class="cam-btn active" data-cam="default">Default</button>
+        <button class="cam-btn" data-cam="bed">Print Bed</button>
+        <button class="cam-btn" data-cam="wall">On Wall</button>
+      </div>
+      <div class="vp-hint">Drag to orbit · Scroll to zoom · Right-click to pan</div>
+    </main>
+  </div>
+
+  <!-- Searchable 120-Crest Visual Gallery Modal -->
+  <div id="crest-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Pick Left Crest</h2>
+          <span class="hint">120 canon Star Wars crests traced from logos.png</span>
+        </div>
+        <button id="modal-close" class="btn-secondary small-x" type="button">✕</button>
+      </div>
+      <div class="modal-filters">
+        <input id="modal-search" type="text" placeholder="Search crests… (e.g. jedi, sith, hutt, mando, wolf)" />
+        <select id="modal-cat"></select>
+      </div>
+      <div id="modal-grid" class="crest-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
