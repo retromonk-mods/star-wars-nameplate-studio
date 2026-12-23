@@ -1,4 +1,6 @@
 node_modules/
+AGENTS.md
+*.local.md
 .DS_Store
 Thumbs.db
 *.log
